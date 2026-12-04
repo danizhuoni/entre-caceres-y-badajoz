@@ -1,0 +1,113 @@
+/* ---------- Landing / portada ---------- */
+.hero {
+  position: relative; overflow: hidden; color: var(--cream);
+  background:
+    radial-gradient(circle at 72% 45%, #2f5a3f 0%, transparent 55%),
+    radial-gradient(circle at 10% 100%, #254b35 0%, transparent 45%),
+    var(--green);
+  min-height: clamp(620px, calc(100svh - var(--header-h) - 34px), 980px);
+  display: flex; align-items: center;
+}
+/* Palabra gigante en contorno detrás del diorama: profundidad editorial */
+.hero-bg { position: absolute; inset: 0; display: flex; align-items: flex-end; pointer-events: none; }
+.hero-bg span {
+  font-family: Georgia, serif; font-size: clamp(5rem, 17vw, 15rem); line-height: 0.8; letter-spacing: -0.06em;
+  color: transparent; -webkit-text-stroke: 1px #d6c6a933; white-space: nowrap;
+  transform: translate(-2%, 12%);
+}
+.hero-inner {
+  position: relative; width: 100%;
+  display: grid; grid-template-columns: 1fr minmax(0, 1fr); align-items: center; gap: 40px;
+  padding-top: 60px; padding-bottom: 90px;
+}
+.hero-eyebrow { color: var(--sand); }
+.hero h1 { font-size: clamp(3.4rem, 7.4vw, 7.4rem); letter-spacing: -0.065em; margin: 26px 0; line-height: 0.95; }
+.hero h1 em { color: var(--sand); }
+.hero-copy p { color: #e1e6d9; max-width: 430px; margin-bottom: 32px; }
+.hero-copy > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-copy > :nth-child(2) { animation-delay: 0.1s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.2s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.3s; }
+.hero-visual { position: relative; display: grid; justify-items: center; gap: 34px; }
+.hero .art-caption { color: #c8d6c4; }
+.art-caption { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
+
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #c8d6c4;
+}
+.scroll-cue i { width: 1px; height: 34px; background: linear-gradient(var(--sand), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
+
+/* ---------- Diorama 3D ---------- */
+.diorama {
+  --w: min(440px, 80vw);
+  width: var(--w); aspect-ratio: 4 / 5;
+  perspective: 1100px; perspective-origin: 50% 40%;
+  color: var(--sand);
+}
+.diorama-sway, .diorama-stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.diorama-stage {
+  transform:
+    translateY(calc(var(--scroll, 0) * 60px))
+    rotateX(calc(var(--rx, 0deg) + var(--scroll, 0) * 20deg))
+    rotateY(var(--ry, 0deg));
+  will-change: transform;
+}
+.layer {
+  position: absolute; inset: 0;
+  transform: translateZ(var(--z));
+  animation: layer-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.layer > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.layer-frame { filter: drop-shadow(0 22px 30px rgba(10, 26, 18, 0.45)); }
+.layer-tapa { filter: drop-shadow(0 14px 16px rgba(10, 26, 18, 0.35)); }
+.layer-glow {
+  inset: -14% -18%;
+  background: radial-gradient(closest-side, #e6d1a455, #e6d1a41a 60%, transparent);
+}
+.layer-ring { inset: auto; left: -12%; top: -2%; width: 124%; aspect-ratio: 1; }
+.ring-spin { animation: spin 70s linear infinite; transform-origin: 50% 50%; }
+.bob { animation: bob 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bob-2 { animation-duration: 7.5s; animation-delay: -2s; }
+.bob-3 { animation-duration: 8.5s; animation-delay: -4s; }
+
+/* Táctil: balanceo automático lento (el scroll sigue inclinando el escenario) */
+@media (hover: none), (pointer: coarse) {
+  .diorama-sway { animation: sway 10s ease-in-out infinite; }
+}
+
+@keyframes layer-in {
+  from { opacity: 0; transform: translateZ(calc(var(--z) - 180px)) translateY(40px); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(6deg); } }
+@keyframes sway {
+  0%, 100% { transform: rotateY(-9deg) rotateX(3deg); }
+  50% { transform: rotateY(9deg) rotateX(-2deg); }
+}
+@keyframes cue {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ---------- Franja bajo la portada ---------- */
+.strip { border-bottom: 1px solid var(--line); padding: 17px 0; }
+.strip .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; }
+
+@media (max-width: 850px) {
+  .hero { min-height: 0; }
+  .hero-inner { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; padding-bottom: 96px; text-align: left; }
+  /* En móvil el diorama va primero para que se vea al entrar */
+  .hero-visual { order: -1; gap: 26px; }
+  .diorama { --w: min(360px, 66vw); }
+}
+@media (max-width: 540px) {
+  .hero h1 { font-size: clamp(3rem, 15vw, 3.8rem); }
+  .hero-inner { padding-top: 34px; }
+  .hero h1 { margin: 18px 0; }
+  .strip .wrap { display: grid; gap: 6px; }
+}

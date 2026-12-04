@@ -1,0 +1,91 @@
+/* ---------- Nuestra historia (incluye «Un rincón de Extremadura en Madrid») ---------- */
+.historia-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 70px; align-items: center; }
+.historia .lead { font-family: Georgia, serif; font-size: 1.3rem; line-height: 1.45; color: var(--green); margin-bottom: 30px; }
+.historia .pull {
+  font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--green);
+  border-left: 2px solid var(--gold); padding: 4px 0 4px 18px; margin-bottom: 22px;
+}
+.historia .copy .subtle { margin-top: 22px; }
+.historia-art {
+  position: relative; display: grid; place-items: center; gap: 0;
+  min-height: 460px; padding: 50px 30px 70px;
+  background: var(--sand); color: var(--green);
+}
+.historia-art::before, .historia-art::after { content: ''; position: absolute; inset: 22px; border: 1px solid #52634e66; pointer-events: none; }
+.historia-art::after { inset: 32px; }
+.historia-art svg { width: 90%; max-width: 400px; position: relative; z-index: 1; }
+.historia-art .art-caption { position: absolute; bottom: 44px; }
+
+/* ---------- Favoritos ---------- */
+.favoritos { padding-top: 0; }
+.section-title { display: flex; justify-content: space-between; gap: 25px; align-items: end; margin-bottom: 35px; }
+.section-title h2 { margin-bottom: 0; }
+.food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.food-card { border: 1px solid var(--line); background: #eee9dc; }
+.food-art { height: 230px; display: grid; place-items: center; background: var(--green); color: #e8d9bd; overflow: hidden; }
+.food-card:nth-child(2) .food-art { background: #cbb99b; color: var(--green); }
+.food-card:nth-child(3) .food-art { background: #dce1d2; color: var(--green); }
+.food-art svg { width: 70%; height: 75%; transition: transform 0.5s; }
+.food-card:hover .food-art svg { transform: rotate(-6deg) scale(1.05); }
+.food-info { padding: 22px; }
+.food-info h3 { margin: 5px 0 8px; }
+.food-info .price { font-size: 1rem; font-weight: bold; }
+
+/* ---------- Carta ---------- */
+.menu-section { background: #efede4; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 35px; }
+.filter { border: 1px solid #b6c0b1; color: var(--green); background: transparent; padding: 9px 13px; font-size: 0.8rem; cursor: pointer; }
+.filter[aria-pressed='true'] { background: var(--green); color: #fff; border-color: var(--green); }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 55px; row-gap: 36px; }
+.menu-group { min-width: 0; }
+.menu-group h3 { border-bottom: 2px solid var(--green); padding: 0 0 13px; margin: 0 0 5px; }
+.menu-item { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+.menu-item .prices { text-align: right; white-space: nowrap; font-weight: bold; font-variant-numeric: tabular-nums; }
+.menu-item small { display: block; color: var(--muted); font-weight: normal; font-size: 0.73rem; margin-top: 4px; }
+.allergen-box { border-top: 1px solid var(--line); margin-top: 35px; padding-top: 20px; }
+.allergen-box summary { cursor: pointer; font-weight: bold; }
+.allergen-list { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.8rem; padding: 16px 0; }
+
+/* ---------- Ambiente ---------- */
+.gallery { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 15px; }
+.placeholder { min-height: 230px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; background: #dcd8c8; color: var(--green); border: 1px dashed #7c8979; }
+.placeholder:nth-child(2) { background: #dce1d2; }
+.placeholder:nth-child(3) { background: #e8ded0; }
+.placeholder .num { font-family: Georgia, serif; font-size: 3rem; color: #6b7868; }
+.placeholder small { font-size: 0.72rem; }
+
+/* ---------- Reservas ---------- */
+.reservation { background: var(--green); color: var(--cream); }
+.reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+.reserve-grid p { color: #d7e2d5; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; }
+.full { grid-column: 1 / -1; }
+.field :is(input, select, textarea) { min-width: 0; width: 100%; border: 1px solid #8a9b88; background: var(--cream); color: var(--green); border-radius: 0; padding: 12px; }
+.preview { white-space: pre-wrap; padding: 16px; border: 1px solid #aebdaa; background: #2c4d39; font-size: 0.86rem; }
+
+/* ---------- Conócenos + Google Maps ---------- */
+.contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: start; }
+.contact-info { display: grid; gap: 20px; margin: 8px 0 32px; }
+.contact-info b { display: block; text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.69rem; color: var(--muted); margin-bottom: 5px; }
+.contact-info a { border-bottom: 1px solid currentColor; }
+.map-frame { position: relative; background: var(--sand); padding: 14px; }
+.map-frame::before { content: ''; position: absolute; inset: 6px; border: 1px solid #52634e66; pointer-events: none; }
+.map-frame iframe { display: block; width: 100%; height: clamp(320px, 42vw, 460px); border: 0; background: #e8e4d8; position: relative; }
+.map-frame figcaption { position: relative; padding: 12px 4px 0; font-size: 0.75rem; color: var(--green); }
+.map-frame figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 850px) {
+  .historia-grid, .reserve-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .historia-art { min-height: 380px; }
+  .food-grid, .gallery { grid-template-columns: 1fr 1fr; }
+  .menu-grid { gap: 32px; }
+  .section-title { align-items: start; flex-direction: column; }
+}
+@media (max-width: 540px) {
+  .menu-grid, .food-grid, .gallery, .form { grid-template-columns: 1fr; }
+  .food-art { height: 200px; }
+  .historia-art { min-height: 320px; padding: 40px 20px 60px; }
+  .map-frame { padding: 8px; }
+  .map-frame::before { inset: 3px; }
+}

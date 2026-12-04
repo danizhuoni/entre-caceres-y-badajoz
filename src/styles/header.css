@@ -1,0 +1,27 @@
+.nav { position: sticky; top: 0; z-index: 20; background: var(--cream); border-bottom: 1px solid var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 22px; }
+.wordmark { font-family: Georgia, serif; font-weight: bold; font-size: 1.1rem; line-height: 1.05; letter-spacing: -0.03em; }
+.wordmark small { display: block; font: 10px Arial, sans-serif; letter-spacing: 0.23em; margin-top: 8px; }
+.navlinks { display: flex; gap: 24px; align-items: center; font-size: 0.8rem; }
+.navlinks a:not(.btn) { position: relative; padding: 4px 0; }
+.navlinks a:not(.btn)::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
+}
+.navlinks a:not(.btn):hover::after { transform: scaleX(1); }
+.mobile-toggle { display: none; }
+.mobile-toggle button { background: transparent; border: 1px solid var(--green); padding: 7px 10px; color: var(--green); cursor: pointer; }
+
+@media (max-width: 850px) {
+  .navlinks {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--cream); padding: 18px 24px; border-bottom: 1px solid var(--line);
+    flex-direction: column; align-items: stretch;
+  }
+  .navlinks.open { display: flex; }
+  .navlinks a:not(.btn) { padding: 10px 0; }
+  .mobile-toggle { display: block; }
+}
+@media (max-width: 540px) {
+  :root { --header-h: 68px; }
+}
