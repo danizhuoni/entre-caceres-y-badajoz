@@ -70,3 +70,10 @@ No es la API oficial de WhatsApp Business: no hay servidor, cuenta de empresa, t
 
 - La carta sin códigos de alérgenos no implica ausencia de alérgenos.
 - El mapa de Google Maps carga contenido de Google en la página.
+
+## SEO
+
+- `npm run build` genera la web y después la **prerenderiza** (`src/entry-server.jsx` + `scripts/prerender.mjs`): `dist/index.html` lleva ya todo el texto de la página, así Google y las redes lo leen sin ejecutar JavaScript. En el navegador React lo hidrata (`hydrateRoot`).
+- Datos estructurados schema.org `Restaurant` (dirección, teléfono, horario, carta con precios) en `src/seo.js`, generados desde `src/data/restaurant.js` y `src/data/menu.js`.
+- Título, descripción, URL canónica y vista previa para redes (`public/media/og-image.jpg`) en `index.html`; `public/sitemap.xml` para Google Search Console.
+- Si se pasa a un dominio propio, cambiar la URL en `src/seo.js`, `index.html` y `public/sitemap.xml`.

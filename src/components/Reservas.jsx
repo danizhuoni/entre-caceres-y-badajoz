@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { restaurant } from '../data/restaurant.js';
 import Icon from './Icon.jsx';
 
@@ -84,6 +84,9 @@ export default function Reservas() {
   const formRef = useRef(null);
   const summaryRef = useRef(null);
   const resultRef = useRef(null);
+  // La fecha mínima se calcula en el navegador (el HTML prerenderizado no puede saber qué día es hoy).
+  const [hoy, setHoy] = useState(undefined);
+  useEffect(() => setHoy(madrid().fecha), []);
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -132,7 +135,6 @@ export default function Reservas() {
     ) : null;
 
   const errorKeys = FIELDS.filter((f) => errors[f]);
-  const hoy = madrid().fecha;
 
   return (
     <section id="reservas" className="section reservation" aria-labelledby="reservas-title">
@@ -142,8 +144,15 @@ export default function Reservas() {
           <h2 id="reservas-title">Nos vemos en la mesa.</h2>
           <p>Rellena el formulario y pulsa el botón: WhatsApp se abrirá con tu solicitud ya escrita.</p>
           <ol className="reserve-steps">
-            <li>Revisa el mensaje en WhatsApp y pulsa <strong>Enviar</strong>.</li>
-            <li>La reserva no queda confirmada hasta que el restaurante te responda.</li>
+            {/* El texto va en un único <span>: la <li> es una rejilla (número | texto) y cada nodo suelto sería una celda */}
+            <li>
+              <span>
+                Revisa el mensaje en WhatsApp y pulsa <strong>Enviar</strong>.
+              </span>
+            </li>
+            <li>
+              <span>La reserva no queda confirmada hasta que el restaurante te responda.</span>
+            </li>
           </ol>
           <ul className="reserve-facts">
             <li>

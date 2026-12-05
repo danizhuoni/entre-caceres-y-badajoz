@@ -17,6 +17,10 @@ export default function Hero() {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  // El vídeo solo se monta en el navegador: el HTML prerenderizado lleva la imagen fija,
+  // y así el móvil no empieza a descargar la versión horizontal antes de saber su orientación.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const poster = media(vertical ? 'landing-poster-movil.jpg' : 'landing-poster.jpg');
   const src = media(vertical ? 'landing-movil.mp4' : 'landing-720.mp4');
@@ -44,8 +48,11 @@ export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-media" aria-hidden="true">
-        <img className="hero-fallback" src={poster} alt="" />
-        {!failed && (
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcSet={media('landing-poster-movil.jpg')} />
+          <img className="hero-fallback" src={media('landing-poster.jpg')} alt="" fetchPriority="high" />
+        </picture>
+        {mounted && !failed && (
           <video
             key={src}
             ref={videoRef}
@@ -85,7 +92,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {!failed && (
+      {mounted && !failed && (
         <button type="button" className="hero-toggle" onClick={toggle} aria-label={playing ? 'Pausar el vídeo de portada' : 'Reproducir el vídeo de portada'}>
           <Icon name={playing ? 'pause' : 'play'} />
           {playing ? 'Pausar' : 'Reproducir'}

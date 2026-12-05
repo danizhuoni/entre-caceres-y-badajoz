@@ -4,3 +4,4 @@ dist
 
 # Originales de fotos y vídeos (pesados). La web usa las versiones optimizadas de public/media.
 fotos y videos/
+dist-ssr
