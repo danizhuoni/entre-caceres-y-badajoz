@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { navLinks } from '../data/restaurant.js';
+import Icon from './Icon.jsx';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -28,12 +29,13 @@ export default function Header() {
             </a>
           ))}
           <a href="#reservas" className="btn" onClick={close}>
-            Reservar mesa ↗
+            Reservar mesa <Icon name="arrowRight" />
           </a>
         </nav>
         <div className="mobile-toggle">
           <button type="button" aria-controls="navlinks" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            {open ? 'Cerrar ✕' : 'Menú ☰'}
+            <Icon name={open ? 'close' : 'menu'} size="1.25em" />
+            {open ? 'Cerrar' : 'Menú'}
           </button>
         </div>
       </div>

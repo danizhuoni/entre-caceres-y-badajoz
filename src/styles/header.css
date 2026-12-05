@@ -3,14 +3,17 @@
 .wordmark { font-family: Georgia, serif; font-weight: bold; font-size: 1.1rem; line-height: 1.05; letter-spacing: -0.03em; }
 .wordmark small { display: block; font: 10px Arial, sans-serif; letter-spacing: 0.23em; margin-top: 8px; }
 .navlinks { display: flex; gap: 24px; align-items: center; font-size: 0.8rem; }
-.navlinks a:not(.btn) { position: relative; padding: 4px 0; }
+.navlinks a:not(.btn) { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
 .navlinks a:not(.btn)::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor;
   transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
 }
 .navlinks a:not(.btn):hover::after { transform: scaleX(1); }
 .mobile-toggle { display: none; }
-.mobile-toggle button { background: transparent; border: 1px solid var(--green); padding: 7px 10px; color: var(--green); cursor: pointer; }
+.mobile-toggle button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px;
+  background: transparent; border: 1px solid var(--green); color: var(--green); cursor: pointer; font-size: 0.85rem;
+}
 
 @media (max-width: 850px) {
   .navlinks {
@@ -19,9 +22,15 @@
     flex-direction: column; align-items: stretch;
   }
   .navlinks.open { display: flex; }
-  .navlinks a:not(.btn) { padding: 10px 0; }
+  .navlinks a:not(.btn) { display: flex; align-items: center; min-height: 44px; padding: 6px 0; font-size: 0.95rem; }
+  .navlinks .btn { margin-top: 8px; }
   .mobile-toggle { display: block; }
 }
 @media (max-width: 540px) {
   :root { --header-h: 68px; }
+}
+@media (max-width: 380px) {
+  .navlinks { padding: 14px 18px; }
+  .wordmark { font-size: 1rem; }
+  .wordmark small { letter-spacing: 0.18em; }
 }

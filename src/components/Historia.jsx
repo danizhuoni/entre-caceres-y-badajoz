@@ -15,11 +15,29 @@ export default function Historia() {
   return (
     <section id="historia" className="section historia" aria-labelledby="historia-title">
       <div className="wrap historia-grid">
-        <div className="historia-copy">
+        <header className="historia-head">
           <span className="eyebrow">Nuestra historia</span>
           <h2 id="historia-title">
             Un pedacito de <em>Extremadura</em> en el corazón de Madrid
           </h2>
+        </header>
+        <div className="historia-fotos">
+          {fotos.map(({ name, alt }) => (
+            <figure key={name} className={`historia-foto ${name}`}>
+              <img
+                src={media(`${name}-640.jpg`)}
+                srcSet={`${media(`${name}-640.jpg`)} 640w, ${media(`${name}-1280.jpg`)} 1280w`}
+                sizes="(max-width: 850px) 80vw, 480px"
+                width="640"
+                height="853"
+                loading="lazy"
+                decoding="async"
+                alt={alt}
+              />
+            </figure>
+          ))}
+        </div>
+        <div className="historia-body">
           <div className="copy">
             <p className="lead">
               Entre Cáceres y Badajoz nace de una filosofía sencilla: acercar lo mejor de nuestra tierra a tu mesa y compartir la esencia de
@@ -41,22 +59,6 @@ export default function Historia() {
           <p className="pull">
             <strong>Porque no hace falta viajar a Extremadura para sentirse como en casa.</strong>
           </p>
-        </div>
-        <div className="historia-fotos">
-          {fotos.map(({ name, alt }) => (
-            <figure key={name} className={`historia-foto ${name}`}>
-              <img
-                src={media(`${name}-640.jpg`)}
-                srcSet={`${media(`${name}-640.jpg`)} 640w, ${media(`${name}-1280.jpg`)} 1280w`}
-                sizes="(max-width: 850px) 50vw, 300px"
-                width="640"
-                height="853"
-                loading="lazy"
-                decoding="async"
-                alt={alt}
-              />
-            </figure>
-          ))}
         </div>
       </div>
     </section>

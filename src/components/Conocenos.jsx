@@ -1,7 +1,8 @@
 import { restaurant } from '../data/restaurant.js';
+import Icon from './Icon.jsx';
 
 export default function Conocenos() {
-  const { street, city, phoneHref, phoneLabel, hours, maps } = restaurant;
+  const { street, city, phoneHref, phoneLabel, schedule, maps } = restaurant;
   return (
     <section className="section conocenos" id="conocenos" aria-labelledby="conocenos-title">
       <div className="wrap contact-grid">
@@ -9,27 +10,43 @@ export default function Conocenos() {
           <span className="eyebrow">Conócenos · Ven a visitarnos</span>
           <h2 id="conocenos-title">Nos vemos en Manuel Becerra.</h2>
           <div className="contact-info">
-            <div>
-              <b>Dirección</b>
-              {street}
-              <br />
-              {city}
+            <div className="contact-row">
+              <Icon name="pin" className="contact-icon" />
+              <div>
+                <b>Dirección</b>
+                {street}
+                <br />
+                {city}
+              </div>
             </div>
-            <div>
-              <b>Teléfono</b>
-              <a href={phoneHref}>{phoneLabel}</a>
+            <div className="contact-row">
+              <Icon name="phone" className="contact-icon" />
+              <div>
+                <b>Teléfono</b>
+                <a href={phoneHref}>{phoneLabel}</a>
+              </div>
             </div>
-            <div>
-              <b>Horario</b>
-              {hours}
+            <div className="contact-row">
+              <Icon name="clock" className="contact-icon" />
+              <div className="hours">
+                <b id="horario-title">Horario</b>
+                <dl className="hours-list" aria-labelledby="horario-title">
+                  {schedule.map(({ day, hours }) => (
+                    <div key={day}>
+                      <dt>{day}</dt>
+                      <dd>{hours}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </div>
           <div className="actions">
             <a className="btn" href={maps.directions} target="_blank" rel="noopener noreferrer">
-              Cómo llegar ↗
+              Cómo llegar <Icon name="external" />
             </a>
             <a className="btn outline" href={maps.open} target="_blank" rel="noopener noreferrer">
-              Abrir en Google Maps ↗
+              Abrir en Google Maps <Icon name="external" />
             </a>
           </div>
         </div>

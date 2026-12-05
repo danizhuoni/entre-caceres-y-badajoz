@@ -32,25 +32,24 @@
 
 .hero-toggle {
   position: absolute; right: 24px; bottom: 24px; z-index: 2;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px;
   background: rgba(14, 32, 22, 0.55); color: var(--cream); border: 1px solid rgba(248, 245, 237, 0.5);
   font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px);
 }
 .hero-toggle:hover { background: rgba(14, 32, 22, 0.8); }
-.hero-toggle span { font-size: 0.7rem; letter-spacing: 0; }
+.hero-toggle .icon { width: 1.3em; height: 1.3em; }
 
 .scroll-cue {
   position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #dfe6da;
 }
-.scroll-cue i { width: 1px; height: 34px; background: linear-gradient(var(--sand), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
+.scroll-cue .scroll-icon { width: 20px; height: 20px; color: var(--sand); animation: cue 2.2s ease-in-out infinite; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes cue {
-  0% { transform: scaleY(0); opacity: 1; }
-  60% { transform: scaleY(1); opacity: 1; }
-  100% { transform: scaleY(1); opacity: 0; }
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(6px); opacity: 1; }
 }
 
 /* ---------- Franja bajo la portada ---------- */
@@ -70,7 +69,7 @@
   .hero-copy p { font-size: 1rem; margin-bottom: 24px; }
   .hero-inner { padding-bottom: 84px; }
   .hero .actions .btn { flex: 1 1 auto; }
-  .hero-toggle { right: 14px; bottom: 14px; padding: 6px 10px; }
+  .hero-toggle { right: 14px; bottom: 14px; padding: 8px 12px; }
   .scroll-cue { display: none; }
   .strip .wrap { display: grid; gap: 6px; }
 }

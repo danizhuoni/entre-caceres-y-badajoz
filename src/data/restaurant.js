@@ -10,7 +10,12 @@ export const restaurant = {
   // Número que recibe las reservas: solo dígitos y prefijo de país (formato wa.me).
   whatsapp: '34667923001',
   whatsappLabel: '+34 667 92 30 01',
-  hours: 'Todos los días, de 7:00 a 1:00',
+  // Horario confirmado: abre todos los días, también domingos y festivos, de 7:00 a 1:00.
+  hoursSummary: 'Todos los días, de 7:00 a 1:00',
+  schedule: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo', 'Festivos'].map((day) => ({
+    day,
+    hours: '7:00–1:00',
+  })),
   legal: 'Bar Entre Caceres S.L. · CIF B70721600',
   maps: {
     // Mapa insertado sin clave de API (formato de inserción clásico de Google Maps).
@@ -23,7 +28,7 @@ export const restaurant = {
 export const navLinks = [
   { href: '#historia', label: 'Historia' },
   { href: '#carta', label: 'Carta' },
-  { href: '#ambiente', label: 'Ambiente' },
+  { href: '#cerveza', label: 'La cerveza' },
   { href: '#conocenos', label: 'Conócenos' },
 ];
 

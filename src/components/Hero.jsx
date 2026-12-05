@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { media } from '../data/restaurant.js';
 import useMediaQuery from '../hooks/useMediaQuery.js';
+import Icon from './Icon.jsx';
 
 /*
   Portada con el vídeo del local a pantalla completa.
@@ -74,22 +75,26 @@ export default function Hero() {
           </h1>
           <p>Un pedacito de Extremadura en el corazón de Madrid. Don Ramón de la Cruz, 109.</p>
           <div className="actions">
-            <a className="btn light" href="#carta">Descubrir la carta ↗</a>
-            <a className="btn outline" href="#reservas">Reservar mesa</a>
+            <a className="btn light" href="#carta">
+              Descubrir la carta <Icon name="arrowRight" />
+            </a>
+            <a className="btn outline" href="#reservas">
+              Reservar mesa
+            </a>
           </div>
         </div>
       </div>
 
       {!failed && (
         <button type="button" className="hero-toggle" onClick={toggle} aria-label={playing ? 'Pausar el vídeo de portada' : 'Reproducir el vídeo de portada'}>
-          <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
+          <Icon name={playing ? 'pause' : 'play'} />
           {playing ? 'Pausar' : 'Reproducir'}
         </button>
       )}
 
       <a href="#historia" className="scroll-cue">
         <span>Nuestra historia</span>
-        <i aria-hidden="true" />
+        <Icon name="arrowDown" className="scroll-icon" />
       </a>
     </section>
   );

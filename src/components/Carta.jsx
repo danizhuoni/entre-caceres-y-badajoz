@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { allergens, euro, groupNotes, groups } from '../data/menu.js';
+import Icon from './Icon.jsx';
 
 const filters = ['Todo', ...groups.map(([name]) => name)];
 
@@ -58,7 +59,9 @@ export default function Carta() {
         </div>
         <div className="allergen-box">
           <details>
-            <summary>Información sobre alérgenos</summary>
+            <summary>
+              Información sobre alérgenos <Icon name="chevronDown" className="summary-icon" />
+            </summary>
             <div className="allergen-list">
               {allergens.map((a, i) => (
                 <span key={a}>

@@ -45,13 +45,11 @@ export const groupNotes = {
   },
 };
 
-// Precio de un plato según la carta (para no duplicar importes en otras secciones).
-export const priceOf = (label) => {
-  for (const [, items] of groups) {
-    const item = items.find(([name]) => name === label);
-    if (item) return item[1];
-  }
-  throw new Error(`Plato no encontrado en la carta: ${label}`);
+// Categoría de la carta en la que está un plato (se usa como etiqueta en «El sabor de compartir»).
+export const categoryOf = (label) => {
+  const group = groups.find(([, items]) => items.some(([name]) => name === label));
+  if (!group) throw new Error(`Plato no encontrado en la carta: ${label}`);
+  return group[0];
 };
 
 const formatter = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });

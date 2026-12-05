@@ -27,18 +27,19 @@ src/
   main.jsx · App.jsx        Arranque y orden de las secciones
   data/
     menu.js                 Carta (precios, alérgenos) y avisos por categoría (p. ej. Molletes)
-    restaurant.js           Dirección, teléfono, WhatsApp de reservas, horario, mapa, navegación
+    restaurant.js           Dirección, teléfono, WhatsApp de reservas, horario por días, mapa, navegación
   hooks/useMediaQuery.js
   components/
+    Icon                    Iconos SVG comunes (mismo trazo y tamaño en móvil y escritorio)
     Header                  Navegación (menú móvil)
     Hero                    Portada con vídeo (versión vertical en móvil)
     Strip                   Franja bajo la portada
-    Historia                «Nuestra historia» con dos fotos
-    Favoritos               «El sabor de compartir»: cinco platos con foto y precio de la carta
-    Carta                   Carta con filtros, alérgenos y avisos
-    Ambiente                Vídeo de la tirada de cerveza y fotos del local y la terraza
-    Reservas                Formulario que abre WhatsApp con la solicitud escrita
-    Conocenos               Contacto, horario y Google Maps insertado
+    Historia                «Nuestra historia» con dos fotos grandes
+    Favoritos               «El sabor de compartir»: cinco platos con foto y su categoría de la carta (sin precios)
+    Carta                   Carta con filtros, precios, alérgenos y avisos
+    ArteCerveza             «El arte de tirar una cerveza fresca»: texto y vídeo
+    Reservas                Formulario que abre WhatsApp (wa.me) con la solicitud escrita
+    Conocenos               Contacto, horario día a día y Google Maps insertado
     Footer
   styles/                   base · header · hero · sections
 legacy/prototipo-01-html/   Primera versión en HTML/CSS/JS (no se publica)
@@ -51,14 +52,19 @@ Los originales están en `fotos y videos/` (fuera de git por su tamaño). Las ve
 - **Vídeos**: H.264 sin metadatos, «faststart» para empezar a reproducirse antes.
   - `landing-720.mp4` (16:9, sin audio, ≈3,3 MB) para pantallas horizontales.
   - `landing-movil.mp4` (recorte vertical 9:16, sin audio, ≈1,6 MB) para móviles.
-  - `tirada-cerveza-720.mp4` (9:16, con el sonido ambiente original, ≈2,5 MB).
+  - `arte-cerveza-1080.mp4` (16:9, sin audio, ≈1,9 MB): copia directa de `endingtiradacerveza.mp4`, que ya venía en H.264 y preparado para streaming.
   - Pósters `*-poster*.jpg`: fotograma fijo para la carga inicial y como respaldo.
 
 Si se cambia un vídeo, hay que volver a exportarlo a MP4 H.264 con un tamaño parecido; un .MOV de 4K pesa demasiado para la web.
 
 ## Reservas
 
-El formulario no envía nada a ningún servidor: valida los datos, abre WhatsApp (`wa.me` en móvil y WhatsApp Web en escritorio) con el mensaje escrito para el número +34 667 92 30 01 e indica al cliente que debe pulsar «Enviar» y que la reserva no está confirmada hasta que el restaurante responda. El número y el horario se cambian en `src/data/restaurant.js`.
+Mismo funcionamiento que la web de Tendido 11: el formulario no envía nada a ningún servidor.
+1. Valida los datos (si falta algo muestra un resumen de errores y no abre WhatsApp).
+2. Abre un enlace normal `https://wa.me/34667923001?text=…` con la solicitud escrita. En el móvil abre la app; en el ordenador, WhatsApp ofrece continuar en la app o en WhatsApp Web.
+3. Indica al cliente que debe pulsar «Enviar» y que la reserva no está confirmada hasta que el restaurante responda.
+
+No es la API oficial de WhatsApp Business: no hay servidor, cuenta de empresa, tokens ni credenciales. El número y el horario se cambian en `src/data/restaurant.js`.
 
 ## Notas
 

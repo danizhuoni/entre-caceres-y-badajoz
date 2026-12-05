@@ -1,7 +1,8 @@
-import { euro, priceOf } from '../data/menu.js';
+import { categoryOf } from '../data/menu.js';
 import { media } from '../data/restaurant.js';
+import Icon from './Icon.jsx';
 
-// Nombre en la tarjeta, nombre exacto en la carta (para tomar el precio) y foto.
+// Nombre en la tarjeta, nombre exacto en la carta (para tomar su categoría) y foto. Sin precios: están en la carta.
 const platos = [
   {
     name: 'Calamares a la andaluza',
@@ -44,7 +45,9 @@ export default function Favoritos() {
             <span className="eyebrow">La mesa compartida</span>
             <h2 id="favoritos-title">El sabor de compartir.</h2>
           </div>
-          <a href="#carta" className="btn outline">Ver carta completa ↗</a>
+          <a href="#carta" className="btn outline">
+            Ver carta completa <Icon name="arrowRight" />
+          </a>
         </div>
       </div>
       <div className="wrap food-scroller">
@@ -64,8 +67,8 @@ export default function Favoritos() {
                 />
               </div>
               <div className="food-info">
+                <span className="food-tag">{categoryOf(menu)}</span>
                 <h3>{name}</h3>
-                <span className="price">{euro(priceOf(menu))}</span>
               </div>
             </li>
           ))}
