@@ -32,5 +32,6 @@ export const navLinks = [
   { href: '#conocenos', label: 'Conócenos' },
 ];
 
-// Rutas a /public/media que funcionan tanto en local como en GitHub Pages (base './').
-export const media = (file) => `${import.meta.env.BASE_URL}media/${file}`;
+// Rutas relativas a /public/media: funcionan en local, en GitHub Pages (subcarpeta) y también
+// en el HTML prerenderizado (la compilación del servidor no entiende base './' y pondría "/media/...").
+export const media = (file) => `media/${file}`;
