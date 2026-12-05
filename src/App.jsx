@@ -1,4 +1,3 @@
-import DemoBanner from './components/DemoBanner.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Strip from './components/Strip.jsx';
@@ -13,7 +12,6 @@ import Footer from './components/Footer.jsx';
 export default function App() {
   return (
     <>
-      <DemoBanner />
       <Header />
       <main id="inicio">
         <Hero />

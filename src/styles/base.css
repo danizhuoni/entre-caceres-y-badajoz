@@ -25,6 +25,8 @@ h2 { font-size: clamp(2.4rem, 5vw, 4.7rem); letter-spacing: -0.05em; }
 h2 em { color: var(--gold); }
 h3 { font-size: 1.7rem; }
 p { max-width: 65ch; }
+img, video { max-width: 100%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { max-width: 1200px; margin: auto; padding: 0 40px; }
 .eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.23em; font-weight: 700; }
@@ -47,8 +49,6 @@ p { max-width: 65ch; }
 .btn.outline { background: transparent; color: inherit; border-color: currentColor; }
 .btn.outline:hover { background: #ffffff15; }
 
-.demo { background: #e8e4d8; text-align: center; padding: 8px 16px; font-size: 0.74rem; letter-spacing: 0.04em; }
-
 .footer { background: var(--green-deep); color: #d4dfd1; padding: 30px 0; font-size: 0.75rem; }
 .footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 
@@ -58,7 +58,6 @@ p { max-width: 65ch; }
 }
 @media (max-width: 540px) {
   .section { padding: 55px 0; }
-  .demo { font-size: 0.67rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -1,11 +1,70 @@
-import TabernaDiorama from './TabernaDiorama.jsx';
+import { useEffect, useRef, useState } from 'react';
+import { media } from '../data/restaurant.js';
+import useMediaQuery from '../hooks/useMediaQuery.js';
 
+/*
+  Portada con el vídeo del local a pantalla completa.
+  - Pantallas verticales (móvil): versión recortada 9:16 (más ligera y mejor encuadrada).
+  - Pantallas horizontales: versión 16:9 a 720p.
+  - Sin sonido, en bucle y automático (playsInline para iOS). Botón para pausarlo.
+  - prefers-reduced-motion: no arranca solo; se ve el fotograma fijo y se puede reproducir a mano.
+  - Si el vídeo no se puede reproducir, queda la imagen fija de respaldo.
+*/
 export default function Hero() {
+  const vertical = useMediaQuery('(max-aspect-ratio: 4/5)');
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const poster = media(vertical ? 'landing-poster-movil.jpg' : 'landing-poster.jpg');
+  const src = media(vertical ? 'landing-movil.mp4' : 'landing-720.mp4');
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    // React no escribe el atributo "muted": se fija aquí para que el autoplay funcione en iOS/Safari.
+    video.muted = true;
+    video.defaultMuted = true;
+    if (reduceMotion) {
+      video.pause();
+      return;
+    }
+    video.play().catch(() => setPlaying(false));
+  }, [src, reduceMotion]);
+
+  const toggle = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  };
+
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-bg" aria-hidden="true">
-        <span>Extremadura</span>
+      <div className="hero-media" aria-hidden="true">
+        <img className="hero-fallback" src={poster} alt="" />
+        {!failed && (
+          <video
+            key={src}
+            ref={videoRef}
+            className="hero-video"
+            src={src}
+            poster={poster}
+            muted
+            loop
+            playsInline
+            autoPlay={!reduceMotion}
+            preload={reduceMotion ? 'none' : 'auto'}
+            disablePictureInPicture
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => setFailed(true)}
+          />
+        )}
+        <div className="hero-shade" />
       </div>
+
       <div className="wrap hero-inner">
         <div className="hero-copy">
           <span className="eyebrow hero-eyebrow">Tapas &amp; raciones · Raíces extremeñas</span>
@@ -13,17 +72,21 @@ export default function Hero() {
             Entre <em>Cáceres</em>
             <br />y <em>Badajoz</em>
           </h1>
-          <p>Tapas, raciones y vinos con sabor extremeño en Don Ramón de la Cruz, 109. Madrid.</p>
+          <p>Un pedacito de Extremadura en el corazón de Madrid. Don Ramón de la Cruz, 109.</p>
           <div className="actions">
             <a className="btn light" href="#carta">Descubrir la carta ↗</a>
             <a className="btn outline" href="#reservas">Reservar mesa</a>
           </div>
         </div>
-        <div className="hero-visual">
-          <TabernaDiorama />
-          <span className="art-caption">Ilustración conceptual · Fotografía pendiente</span>
-        </div>
       </div>
+
+      {!failed && (
+        <button type="button" className="hero-toggle" onClick={toggle} aria-label={playing ? 'Pausar el vídeo de portada' : 'Reproducir el vídeo de portada'}>
+          <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
+          {playing ? 'Pausar' : 'Reproducir'}
+        </button>
+      )}
+
       <a href="#historia" className="scroll-cue">
         <span>Nuestra historia</span>
         <i aria-hidden="true" />

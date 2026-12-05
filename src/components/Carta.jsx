@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { allergens, euro, groups } from '../data/menu.js';
+import { allergens, euro, groupNotes, groups } from '../data/menu.js';
 
 const filters = ['Todo', ...groups.map(([name]) => name)];
 
@@ -45,6 +45,11 @@ export default function Carta() {
           {visible.map(([name, items]) => (
             <section className="menu-group" key={name}>
               <h3>{name}</h3>
+              {groupNotes[name] && (
+                <p className="menu-note" role="note">
+                  <strong>{groupNotes[name].title}</strong> {groupNotes[name].text}
+                </p>
+              )}
               {items.map(([label, price, codes, bottle]) => (
                 <MenuItem key={label} label={label} price={price} codes={codes} bottle={bottle} />
               ))}
@@ -66,9 +71,6 @@ export default function Carta() {
               alérgenos. Consulta al personal antes de pedir si tienes alergias o intolerancias.
             </p>
           </details>
-          <p className="subtle" style={{ marginTop: 12 }}>
-            Categorías de comida propuestas para la versión digital; confirmar con Rocío antes de publicar.
-          </p>
         </div>
       </div>
     </section>

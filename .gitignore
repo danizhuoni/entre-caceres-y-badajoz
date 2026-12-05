@@ -1,3 +1,6 @@
 node_modules
 dist
 .DS_Store
+
+# Originales de fotos y vídeos (pesados). La web usa las versiones optimizadas de public/media.
+fotos y videos/

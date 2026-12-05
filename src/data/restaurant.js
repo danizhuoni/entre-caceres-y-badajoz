@@ -1,4 +1,3 @@
-// Datos de contacto. Los enlaces de llamada y Google Maps son reales; el horario sigue pendiente.
 const ADDRESS_QUERY = 'Calle de Don Ramón de la Cruz, 109, 28006 Madrid';
 const q = encodeURIComponent(ADDRESS_QUERY);
 
@@ -8,7 +7,10 @@ export const restaurant = {
   city: '28006 Madrid',
   phoneLabel: '916 55 66 18',
   phoneHref: 'tel:+34916556618',
-  hours: null, // Pendiente de confirmación
+  // Número que recibe las reservas: solo dígitos y prefijo de país (formato wa.me).
+  whatsapp: '34667923001',
+  whatsappLabel: '+34 667 92 30 01',
+  hours: 'Todos los días, de 7:00 a 1:00',
   legal: 'Bar Entre Caceres S.L. · CIF B70721600',
   maps: {
     // Mapa insertado sin clave de API (formato de inserción clásico de Google Maps).
@@ -24,3 +26,6 @@ export const navLinks = [
   { href: '#ambiente', label: 'Ambiente' },
   { href: '#conocenos', label: 'Conócenos' },
 ];
+
+// Rutas a /public/media que funcionan tanto en local como en GitHub Pages (base './').
+export const media = (file) => `${import.meta.env.BASE_URL}media/${file}`;

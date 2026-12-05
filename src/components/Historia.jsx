@@ -1,31 +1,63 @@
-import Barrel from './illustrations/Barrel.jsx';
+import { media } from '../data/restaurant.js';
 
-// Une el antiguo bloque de portada («Un rincón de Extremadura en Madrid») con «Nuestra esencia».
-// Todos los textos siguen siendo provisionales hasta que Rocío confirme la historia.
+const fotos = [
+  {
+    name: 'historia-rincon',
+    alt: 'Interior de Entre Cáceres y Badajoz lleno de clientes charlando alrededor de mesas altas hechas con barriles, con carteles taurinos en las paredes.',
+  },
+  {
+    name: 'historia-cerveza',
+    alt: 'Un camarero tira una caña de cerveza del grifo, con la espuma cayendo en el vaso junto a la barra.',
+  },
+];
+
 export default function Historia() {
   return (
-    <section id="historia" className="section historia">
+    <section id="historia" className="section historia" aria-labelledby="historia-title">
       <div className="wrap historia-grid">
         <div className="historia-copy">
-          <span className="eyebrow">Nuestra historia · Texto provisional</span>
-          <h2>
-            Un rincón de <em>Extremadura</em> en Madrid.
+          <span className="eyebrow">Nuestra historia</span>
+          <h2 id="historia-title">
+            Un pedacito de <em>Extremadura</em> en el corazón de Madrid
           </h2>
-          <p className="lead">Buenas tapas, conversaciones sin prisa y un lugar para compartir los momentos de siempre.</p>
-          <blockquote className="pull">Hay lugares a los que siempre se vuelve.</blockquote>
           <div className="copy">
-            <p>
-              Entre Cáceres y Badajoz es un punto de encuentro en el barrio de Salamanca. Un espacio donde disfrutar de unas tapas,
-              brindar con amigos y compartir una conversación.
+            <p className="lead">
+              Entre Cáceres y Badajoz nace de una filosofía sencilla: acercar lo mejor de nuestra tierra a tu mesa y compartir la esencia de
+              la gastronomía extremeña.
             </p>
-            <p>Con raíces extremeñas y un ambiente cercano, la propuesta es sencilla: hacer que cada visita sea una buena razón para volver.</p>
-            <p className="subtle">Historia definitiva, fechas y fotografías pendientes de Rocío.</p>
+            <p>
+              En pleno corazón del barrio de Salamanca, somos un punto de encuentro para quienes disfrutan de los sabores auténticos, las
+              buenas conversaciones y los momentos compartidos alrededor de una mesa.
+            </p>
+            <p>
+              Rendimos homenaje a la riqueza gastronómica de Extremadura a través de una cuidada selección de tapas y raciones, donde los
+              emblemáticos jamones y embutidos ibéricos, los buenos vinos y las cervezas bien tiradas son protagonistas.
+            </p>
+            <p>
+              Más que un lugar donde comer, somos ese rincón al que siempre apetece volver. Un espacio donde la tradición, la cercanía y el
+              buen ambiente forman parte de nuestra identidad.
+            </p>
           </div>
+          <p className="pull">
+            <strong>Porque no hace falta viajar a Extremadura para sentirse como en casa.</strong>
+          </p>
         </div>
-        <figure className="historia-art">
-          <Barrel />
-          <figcaption className="art-caption">Ilustración conceptual · Fotografía pendiente</figcaption>
-        </figure>
+        <div className="historia-fotos">
+          {fotos.map(({ name, alt }) => (
+            <figure key={name} className={`historia-foto ${name}`}>
+              <img
+                src={media(`${name}-640.jpg`)}
+                srcSet={`${media(`${name}-640.jpg`)} 640w, ${media(`${name}-1280.jpg`)} 1280w`}
+                sizes="(max-width: 850px) 50vw, 300px"
+                width="640"
+                height="853"
+                loading="lazy"
+                decoding="async"
+                alt={alt}
+              />
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );

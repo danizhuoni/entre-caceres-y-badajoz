@@ -1,35 +1,30 @@
-/* ---------- Nuestra historia (incluye «Un rincón de Extremadura en Madrid») ---------- */
-.historia-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 70px; align-items: center; }
-.historia .lead { font-family: Georgia, serif; font-size: 1.3rem; line-height: 1.45; color: var(--green); margin-bottom: 30px; }
+/* ---------- Nuestra historia ---------- */
+.historia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.historia h2 { font-size: clamp(2.3rem, 4.4vw, 4.1rem); }
+.historia .lead { font-family: Georgia, serif; font-size: 1.25rem; line-height: 1.5; color: var(--green); }
 .historia .pull {
-  font-family: Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--green);
-  border-left: 2px solid var(--gold); padding: 4px 0 4px 18px; margin-bottom: 22px;
+  font-family: Georgia, serif; font-size: 1.3rem; line-height: 1.4; color: var(--green);
+  border-left: 3px solid var(--gold); padding: 6px 0 6px 20px; margin-top: 30px;
 }
-.historia .copy .subtle { margin-top: 22px; }
-.historia-art {
-  position: relative; display: grid; place-items: center; gap: 0;
-  min-height: 460px; padding: 50px 30px 70px;
-  background: var(--sand); color: var(--green);
-}
-.historia-art::before, .historia-art::after { content: ''; position: absolute; inset: 22px; border: 1px solid #52634e66; pointer-events: none; }
-.historia-art::after { inset: 32px; }
-.historia-art svg { width: 90%; max-width: 400px; position: relative; z-index: 1; }
-.historia-art .art-caption { position: absolute; bottom: 44px; }
+.historia .pull strong { font-weight: 700; }
+.historia-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.historia-foto { position: relative; background: var(--sand); padding: 10px; }
+.historia-foto::before { content: ''; position: absolute; inset: 4px; border: 1px solid #52634e55; pointer-events: none; }
+.historia-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.historia-foto.historia-cerveza { margin-top: 70px; }
 
-/* ---------- Favoritos ---------- */
+/* ---------- La mesa compartida ---------- */
 .favoritos { padding-top: 0; }
 .section-title { display: flex; justify-content: space-between; gap: 25px; align-items: end; margin-bottom: 35px; }
 .section-title h2 { margin-bottom: 0; }
-.food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-.food-card { border: 1px solid var(--line); background: #eee9dc; }
-.food-art { height: 230px; display: grid; place-items: center; background: var(--green); color: #e8d9bd; overflow: hidden; }
-.food-card:nth-child(2) .food-art { background: #cbb99b; color: var(--green); }
-.food-card:nth-child(3) .food-art { background: #dce1d2; color: var(--green); }
-.food-art svg { width: 70%; height: 75%; transition: transform 0.5s; }
-.food-card:hover .food-art svg { transform: rotate(-6deg) scale(1.05); }
-.food-info { padding: 22px; }
-.food-info h3 { margin: 5px 0 8px; }
-.food-info .price { font-size: 1rem; font-weight: bold; }
+.food-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.food-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: #eee9dc; }
+.food-photo { overflow: hidden; aspect-ratio: 4 / 5; background: var(--sand); }
+.food-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.food-card:hover .food-photo img { transform: scale(1.05); }
+.food-info { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1; padding: 16px 16px 18px; }
+.food-info h3 { font-size: 1.2rem; line-height: 1.15; }
+.food-info .price { font-size: 1rem; font-weight: bold; font-variant-numeric: tabular-nums; color: var(--green); }
 
 /* ---------- Carta ---------- */
 .menu-section { background: #efede4; }
@@ -41,18 +36,34 @@
 .menu-group h3 { border-bottom: 2px solid var(--green); padding: 0 0 13px; margin: 0 0 5px; }
 .menu-item { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
 .menu-item .prices { text-align: right; white-space: nowrap; font-weight: bold; font-variant-numeric: tabular-nums; }
+.menu-note {
+  margin: 10px 0 6px; padding: 12px 14px; background: #f3ead6; border-left: 3px solid var(--gold);
+  font-size: 0.86rem; line-height: 1.5; color: var(--ink);
+}
 .menu-item small { display: block; color: var(--muted); font-weight: normal; font-size: 0.73rem; margin-top: 4px; }
 .allergen-box { border-top: 1px solid var(--line); margin-top: 35px; padding-top: 20px; }
 .allergen-box summary { cursor: pointer; font-weight: bold; }
 .allergen-list { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.8rem; padding: 16px 0; }
 
 /* ---------- Ambiente ---------- */
-.gallery { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 15px; }
-.placeholder { min-height: 230px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; background: #dcd8c8; color: var(--green); border: 1px dashed #7c8979; }
-.placeholder:nth-child(2) { background: #dce1d2; }
-.placeholder:nth-child(3) { background: #e8ded0; }
-.placeholder .num { font-family: Georgia, serif; font-size: 3rem; color: #6b7868; }
-.placeholder small { font-size: 0.72rem; }
+.ambiente-grid {
+  display: grid; gap: 16px; margin-top: 10px;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr) minmax(0, 0.82fr);
+  grid-template-rows: 560px;
+}
+.ambiente-item { position: relative; margin: 0; overflow: hidden; background: var(--green); }
+.ambiente-item img, .ambiente-item video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ambiente-item figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px;
+  background: linear-gradient(to top, rgba(14, 32, 22, 0.85), transparent);
+  color: var(--cream); font-size: 0.8rem; pointer-events: none;
+}
+.ambiente-item figcaption b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 1.35rem; }
+/* El vídeo lleva controles nativos: su pie va debajo, no encima */
+.ambiente-video { display: flex; flex-direction: column; background: var(--green); }
+.ambiente-video video { flex: 1; min-height: 0; background: #000; }
+.ambiente-video figcaption { position: static; padding: 14px 16px 16px; background: var(--green); pointer-events: auto; }
+.ambiente-terraza img { object-position: 50% 60%; }
 
 /* ---------- Reservas ---------- */
 .reservation { background: var(--green); color: var(--cream); }
@@ -62,7 +73,16 @@
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; }
 .full { grid-column: 1 / -1; }
 .field :is(input, select, textarea) { min-width: 0; width: 100%; border: 1px solid #8a9b88; background: var(--cream); color: var(--green); border-radius: 0; padding: 12px; }
-.preview { white-space: pre-wrap; padding: 16px; border: 1px solid #aebdaa; background: #2c4d39; font-size: 0.86rem; }
+.field input[aria-invalid='true'] { border-color: #f0b8a8; box-shadow: 0 0 0 2px #e0806a; }
+.field-error { color: #ffd2c4; font-size: 0.78rem; }
+.form-note { font-size: 0.78rem; color: #c8d6c4 !important; }
+.reserve-facts { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 16px; }
+.reserve-facts b { display: block; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.13em; color: var(--sand); margin-bottom: 2px; }
+.reserve-facts a { border-bottom: 1px solid currentColor; }
+.whatsapp-result { padding: 18px; border: 1px solid var(--sand); background: #2c4d39; outline: none; }
+.whatsapp-result > b { display: block; font-size: 1rem; margin-bottom: 6px; color: var(--cream); }
+.whatsapp-result p { font-size: 0.88rem; margin-bottom: 14px; }
+.whatsapp-result:focus-visible { outline: 3px solid #ae824a; outline-offset: 3px; }
 
 /* ---------- Conócenos + Google Maps ---------- */
 .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: start; }
@@ -75,17 +95,33 @@
 .map-frame figcaption { position: relative; padding: 12px 4px 0; font-size: 0.75rem; color: var(--green); }
 .map-frame figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 
+@media (max-width: 1000px) {
+  /* Platos: carrusel horizontal con desplazamiento por tarjetas */
+  .food-scroller { padding: 0; }
+  .food-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(230px, 34vw);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; padding: 0 24px 14px;
+    overscroll-behavior-x: contain;
+  }
+  .food-card { scroll-snap-align: start; }
+}
 @media (max-width: 850px) {
   .historia-grid, .reserve-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-  .historia-art { min-height: 380px; }
-  .food-grid, .gallery { grid-template-columns: 1fr 1fr; }
+  .historia-foto.historia-cerveza { margin-top: 40px; }
   .menu-grid { gap: 32px; }
   .section-title { align-items: start; flex-direction: column; }
+  .ambiente-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .ambiente-video { grid-column: 1 / -1; }
+  .ambiente-video video { height: auto; aspect-ratio: 9 / 16; max-height: 78svh; object-fit: contain; }
+  .ambiente-item:not(.ambiente-video) { aspect-ratio: 3 / 4; }
 }
 @media (max-width: 540px) {
-  .menu-grid, .food-grid, .gallery, .form { grid-template-columns: 1fr; }
-  .food-art { height: 200px; }
-  .historia-art { min-height: 320px; padding: 40px 20px 60px; }
+  .menu-grid, .form { grid-template-columns: 1fr; }
+  .food-grid { grid-auto-columns: 74vw; }
+  .historia-fotos { gap: 10px; }
+  .historia-foto { padding: 6px; }
+  .ambiente-grid { grid-template-columns: 1fr; }
+  .ambiente-item:not(.ambiente-video) { aspect-ratio: 4 / 3; }
   .map-frame { padding: 8px; }
   .map-frame::before { inset: 3px; }
 }

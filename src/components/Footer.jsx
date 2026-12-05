@@ -7,7 +7,7 @@ export default function Footer() {
         <div>
           {restaurant.name} · {restaurant.legal}
         </div>
-        <div>Prototipo privado · Diseño Welegance</div>
+        <div>Diseño Welegance</div>
       </div>
     </footer>
   );

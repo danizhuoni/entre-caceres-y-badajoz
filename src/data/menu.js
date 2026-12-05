@@ -37,5 +37,22 @@ export const allergens = [
   'Apio', 'Mostaza', 'Granos de sésamo', 'Dióxido de azufre y sulfitos', 'Altramuces', 'Moluscos',
 ];
 
+// Avisos que se muestran dentro de una categoría de la carta.
+export const groupNotes = {
+  Molletes: {
+    title: 'Disponibilidad limitada:',
+    text: 'los molletes pueden agotarse. Consulta con el restaurante o con el camarero antes de pedir.',
+  },
+};
+
+// Precio de un plato según la carta (para no duplicar importes en otras secciones).
+export const priceOf = (label) => {
+  for (const [, items] of groups) {
+    const item = items.find(([name]) => name === label);
+    if (item) return item[1];
+  }
+  throw new Error(`Plato no encontrado en la carta: ${label}`);
+};
+
 const formatter = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 export const euro = (n) => formatter.format(n);

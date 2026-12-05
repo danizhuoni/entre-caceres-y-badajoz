@@ -1,6 +1,7 @@
-# Entre Cáceres y Badajoz — prototipo 02 (React + Vite)
+# Entre Cáceres y Badajoz (React + Vite)
 
-Web privada de demostración para validar con Rocío. **No publicar todavía.**
+Web de Entre Cáceres y Badajoz, tapas y raciones extremeñas en Calle de Don Ramón de la Cruz, 109 (Madrid).
+Publicada en GitHub Pages: https://danizhuoni.github.io/entre-caceres-y-badajoz/
 
 ## Arrancar el proyecto
 
@@ -13,43 +14,53 @@ npm run build      # genera la versión final en /dist
 npm run preview    # sirve /dist en local para revisarla
 ```
 
-`/dist` es estático: se puede subir a cualquier hosting (Cloudflare Pages, Netlify…). `base: './'` en `vite.config.js` permite servirlo desde una subcarpeta.
+Cada `git push` a `main` publica la web automáticamente (`.github/workflows/pages.yml`).
 
 ## Estructura
 
 ```
-index.html                  Entrada de Vite (noindex mientras sea prototipo)
-public/favicon.svg
+index.html                  Entrada de Vite: título y metadatos
+public/
+  favicon.svg
+  media/                    Fotos y vídeos optimizados para la web
 src/
-  main.jsx                  Monta React e importa los estilos
-  App.jsx                   Orden de las secciones
+  main.jsx · App.jsx        Arranque y orden de las secciones
   data/
-    menu.js                 Transcripción de la carta (precios y alérgenos)
-    restaurant.js           Dirección, teléfono, enlaces y mapa de Google Maps, navegación
+    menu.js                 Carta (precios, alérgenos) y avisos por categoría (p. ej. Molletes)
+    restaurant.js           Dirección, teléfono, WhatsApp de reservas, horario, mapa, navegación
+  hooks/useMediaQuery.js
   components/
-    DemoBanner, Header      Aviso de prototipo y navegación (menú móvil)
-    Hero                    Portada / landing
-    TabernaDiorama          Pieza 3D central (CSS 3D + SVG, sin librerías)
+    Header                  Navegación (menú móvil)
+    Hero                    Portada con vídeo (versión vertical en móvil)
     Strip                   Franja bajo la portada
-    Historia                «Nuestra historia» + «Un rincón de Extremadura en Madrid»
-    Favoritos, Carta        Platos destacados y carta con filtros y alérgenos
-    Ambiente, Reservas      Huecos para fotos y formulario de demostración (no envía nada)
-    Conocenos               Datos de contacto + Google Maps insertado
+    Historia                «Nuestra historia» con dos fotos
+    Favoritos               «El sabor de compartir»: cinco platos con foto y precio de la carta
+    Carta                   Carta con filtros, alérgenos y avisos
+    Ambiente                Vídeo de la tirada de cerveza y fotos del local y la terraza
+    Reservas                Formulario que abre WhatsApp con la solicitud escrita
+    Conocenos               Contacto, horario y Google Maps insertado
     Footer
-    illustrations/          Barril y platos ilustrados del prototipo 01
-  styles/
-    base.css                Paleta verde/marfil, tipografía, botones
-    header.css · hero.css · sections.css
-legacy/prototipo-01-html/   Versión anterior en HTML/CSS/JS, sin tocar
+  styles/                   base · header · hero · sections
+legacy/prototipo-01-html/   Primera versión en HTML/CSS/JS (no se publica)
 ```
+
+## Fotos y vídeos
+
+Los originales están en `fotos y videos/` (fuera de git por su tamaño). Las versiones web de `public/media/` se generaron así:
+- **Fotos**: rotación EXIF aplicada, metadatos (incluida ubicación) eliminados, JPEG en 640 y 1280 px de ancho.
+- **Vídeos**: H.264 sin metadatos, «faststart» para empezar a reproducirse antes.
+  - `landing-720.mp4` (16:9, sin audio, ≈3,3 MB) para pantallas horizontales.
+  - `landing-movil.mp4` (recorte vertical 9:16, sin audio, ≈1,6 MB) para móviles.
+  - `tirada-cerveza-720.mp4` (9:16, con el sonido ambiente original, ≈2,5 MB).
+  - Pósters `*-poster*.jpg`: fotograma fijo para la carga inicial y como respaldo.
+
+Si se cambia un vídeo, hay que volver a exportarlo a MP4 H.264 con un tamaño parecido; un .MOV de 4K pesa demasiado para la web.
+
+## Reservas
+
+El formulario no envía nada a ningún servidor: valida los datos, abre WhatsApp (`wa.me` en móvil y WhatsApp Web en escritorio) con el mensaje escrito para el número +34 667 92 30 01 e indica al cliente que debe pulsar «Enviar» y que la reserva no está confirmada hasta que el restaurante responda. El número y el horario se cambian en `src/data/restaurant.js`.
 
 ## Notas
 
-- **Landing 3D**: el diorama son capas SVG a distintas profundidades. Sigue al ratón en escritorio, se inclina con el scroll y se balancea solo en móviles. Con «reducir movimiento» activado queda estático.
-- **Google Maps**: mapa insertado sin clave de API (`maps.embed` en `src/data/restaurant.js`), más botones «Cómo llegar» y «Abrir en Google Maps». El iframe carga contenido y cookies de Google: antes de publicar, valorar el aviso de cookies o una carga tras consentimiento.
 - La carta sin códigos de alérgenos no implica ausencia de alérgenos.
-- La versión de demostración no envía datos ni gestiona reservas reales. No hay analítica.
-
-## Pendiente de confirmar
-
-Fotos y logo, historia definitiva y fechas, horario, número de WhatsApp, revisión de alérgenos y categorías de la carta, código postal (Google Maps muestra 28001; la web usa 28006), textos legales, aviso de cookies por el mapa y publicación.
+- El mapa de Google Maps carga contenido de Google en la página.

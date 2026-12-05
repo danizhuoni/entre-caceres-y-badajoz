@@ -21,7 +21,7 @@ export default function Conocenos() {
             </div>
             <div>
               <b>Horario</b>
-              {hours ?? 'Pendiente de confirmación'}
+              {hours}
             </div>
           </div>
           <div className="actions">
