@@ -6,7 +6,7 @@ import Icon from './Icon.jsx';
 /*
   Portada con el vídeo del local a pantalla completa.
   - Pantallas verticales (móvil): versión recortada 9:16 (más ligera y mejor encuadrada).
-  - Pantallas horizontales: versión 16:9 a 720p.
+  - Pantallas horizontales: versión 16:9 a 1080p. Ambas sin pista de audio y con las caras pixeladas.
   - Sin sonido, en bucle y automático (playsInline para iOS). Botón para pausarlo.
   - prefers-reduced-motion: no arranca solo; se ve el fotograma fijo y se puede reproducir a mano.
   - Si el vídeo no se puede reproducir, queda la imagen fija de respaldo.
@@ -23,7 +23,7 @@ export default function Hero() {
   useEffect(() => setMounted(true), []);
 
   const poster = media(vertical ? 'landing-poster-movil.jpg' : 'landing-poster.jpg');
-  const src = media(vertical ? 'landing-movil.mp4' : 'landing-720.mp4');
+  const src = media(vertical ? 'landing-pixelado-movil.mp4' : 'landing-pixelado-1080.mp4');
 
   useEffect(() => {
     const video = videoRef.current;
