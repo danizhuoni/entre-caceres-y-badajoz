@@ -9,7 +9,7 @@ import Icon from './Icon.jsx';
   - Pantallas horizontales: versión 16:9 a 1080p. Ambas sin pista de audio y con las caras pixeladas.
   - Sin sonido, en bucle y automático (playsInline para iOS). Botón para pausarlo.
   - prefers-reduced-motion: no arranca solo; se ve el fotograma fijo y se puede reproducir a mano.
-  - Si el vídeo no se puede reproducir, queda la imagen fija de respaldo.
+  - Si el vídeo no se puede reproducir, queda la imagen fija de respaldo (primer fotograma del mismo vídeo pixelado).
 */
 export default function Hero() {
   const vertical = useMediaQuery('(max-aspect-ratio: 4/5)');
@@ -22,8 +22,8 @@ export default function Hero() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const poster = media(vertical ? 'landing-poster-movil.jpg' : 'landing-poster.jpg');
-  const src = media(vertical ? 'landing-pixelado-movil.mp4' : 'landing-pixelado-1080.mp4');
+  const poster = media(vertical ? 'landing-caras-pixeladas-poster-movil.jpg' : 'landing-caras-pixeladas-poster.jpg');
+  const src = media(vertical ? 'landing-caras-pixeladas-movil.mp4' : 'landing-caras-pixeladas-1080.mp4');
 
   useEffect(() => {
     const video = videoRef.current;
@@ -49,8 +49,8 @@ export default function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-media" aria-hidden="true">
         <picture>
-          <source media="(max-aspect-ratio: 4/5)" srcSet={media('landing-poster-movil.jpg')} />
-          <img className="hero-fallback" src={media('landing-poster.jpg')} alt="" fetchPriority="high" />
+          <source media="(max-aspect-ratio: 4/5)" srcSet={media('landing-caras-pixeladas-poster-movil.jpg')} />
+          <img className="hero-fallback" src={media('landing-caras-pixeladas-poster.jpg')} alt="" fetchPriority="high" />
         </picture>
         {mounted && !failed && (
           <video
